@@ -16,5 +16,9 @@ export const getRecipe = (id) => api.get(`/api/recipes/${id}`);
 
 export const createRecipe = (payload) => api.post('/api/recipes', payload);
 
+export const deleteRecipe = (id) => api.delete(`/api/recipes/${id}`);
+
+
 export default api;
+
 

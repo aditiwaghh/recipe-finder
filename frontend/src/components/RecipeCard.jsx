@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
+import { deleteRecipe } from '../services/api';
+
 
 const RecipeCard = ({ recipe }) => {
   const navigate = useNavigate();
@@ -7,6 +9,20 @@ const RecipeCard = ({ recipe }) => {
     recipe.instructions?.length > 120
       ? `${recipe.instructions.slice(0, 117)}...`
       : recipe.instructions;
+
+      const handleDelete = async (id) => {
+        const confirmDelete = confirm("Are you sure you want to delete this recipe?");
+        if (!confirmDelete) return;
+      
+        try {
+          await deleteRecipe(id);
+          alert("Recipe deleted!");
+          window.location.reload();  // refresh list
+        } catch (error) {
+          alert("Failed to delete recipe");
+        }
+      };
+      
 
   return (
     <article className="recipe-card">
@@ -26,6 +42,13 @@ const RecipeCard = ({ recipe }) => {
         >
           View Details
         </button>
+        <button
+  className="btn-delete"
+  onClick={() => handleDelete(recipe._id)}
+>
+  Delete
+</button>
+
       </div>
     </article>
   );
@@ -41,4 +64,5 @@ RecipeCard.propTypes = {
 };
 
 export default RecipeCard;
+
 
